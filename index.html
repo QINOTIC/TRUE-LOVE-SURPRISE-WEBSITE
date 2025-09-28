@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You — A Small Surprise</title>
+  <style>
+    :root{--bg:#fff6f8;--card:#fff;--accent:#ff5c8a;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#2b2b2b;background:linear-gradient(180deg,var(--bg),#fff);padding:24px}
+    .wrap{max-width:920px;margin:24px auto}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#ff9ab3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:22px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,0.06);margin-bottom:18px}
+
+    .hero{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:center}
+    .message{font-size:18px;line-height:1.45}
+    .photo{width:100%;height:260px;border-radius:12px;background:#f2dce6;display:flex;align-items:center;justify-content:center;color:#a14b67}
+    .photo input{display:none}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+
+    .gallery{display:flex;gap:8px;flex-wrap:wrap}
+    .gallery img{width:calc(33% - 6px);border-radius:8px;object-fit:cover;height:110px}
+
+    .countdown{display:flex;gap:12px;font-weight:700}
+    .countdown div{background:#fff0f3;padding:10px 12px;border-radius:8px;min-width:60px;text-align:center}
+
+    .note-input{width:100%;padding:10px;border-radius:8px;border:1px solid #eee}
+    footer{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+
+    /* playful hearts */
+    .hearts{position:fixed;right:20px;bottom:20px;pointer-events:none}
+    .heart{width:40px;height:40px;border-radius:50%;background:var(--accent);display:inline-block;margin:6px;transform:translateY(0);opacity:0.95}
+
+    /* responsive */
+    @media (max-width:760px){
+      .hero{grid-template-columns:1fr;}
+      .gallery img{width:calc(50% - 6px);height:90px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">♥︎</div>
+      <div>
+        <h1>For You — A Small Surprise</h1>
+        <p class="lead">A tiny website made to show love — replace the pictures, messages, and song with things that remind you two.</p>
+      </div>
+    </header>
+
+    <section class="card hero">
+      <div>
+        <div class="message" id="mainMessage">
+          Hey love —<br>
+          <strong>Every day with you is my favourite day.</strong><br>
+          I made this little corner on the web just for you. Click the photo on the right to change it, add your favourite song, or write a short note below.
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="#gallery" onclick="spawnHeart();return true">Open gallery</a>
+          <a class="btn" href="#notes" style="background:#7f7; color:#063">Write a note</a>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong>Countdown to our next special day:</strong>
+          <div class="countdown" id="countdown">
+            <div><div id="dd">--</div><div style="font-size:12px;color:var(--muted)">days</div></div>
+            <div><div id="hh">--</div><div style="font-size:12px;color:var(--muted)">hrs</div></div>
+            <div><div id="mm">--</div><div style="font-size:12px;color:var(--muted)">mins</div></div>
+            <div><div id="ss">--</div><div style="font-size:12px;color:var(--muted)">secs</div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <label for="photoUpload" class="photo" title="Click to upload a photo">
+          <span id="photoText">Click to upload a photo</span>
+          <input id="photoUpload" type="file" accept="image/*">
+        </label>
+      </aside>
+    </section>
+
+    <section id="gallery" class="card">
+      <h3>Photo gallery</h3>
+      <div class="gallery" id="galleryGrid">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23f7e9ef'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d37' font-size='22'>Add your photos</text></svg>" alt="placeholder">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23f7e9ef'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d37' font-size='22'>Photo 2</text></svg>" alt="placeholder">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23f7e9ef'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23d37' font-size='22'>Photo 3</text></svg>" alt="placeholder">
+      </div>
+    </section>
+
+    <section id="notes" class="card">
+      <h3>Leave a small note</h3>
+      <textarea id="noteText" class="note-input" rows="3" placeholder="Write something sweet..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn" onclick="saveNote()">Save note</button>
+        <button class="btn" style="background:#ccc;color:#222" onclick="clearNote()">Clear</button>
+      </div>
+      <div id="savedNote" style="margin-top:12px;color:var(--muted)"></div>
+    </section>
+
+    <section class="card">
+      <h3>Play a song (optional)</h3>
+      <p style="margin:6px 0 10px;color:var(--muted)">Paste a YouTube link or type the name of a song — it will open in a new tab when clicked.</p>
+      <input id="songInput" class="note-input" placeholder="YouTube link or song name">
+      <div style="margin-top:8px"><a id="playSong" class="btn" href="#" target="_blank" onclick="return false">Play</a></div>
+    </section>
+
+    <footer>
+      Tip: to make this live, upload this single HTML file to GitHub Pages, Netlify Drop, or any simple static host.
+    </footer>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    // Small interactive behaviors - all client-side and safe
+    const photoInput = document.getElementById('photoUpload');
+    const photoText = document.getElementById('photoText');
+    const gallery = document.getElementById('galleryGrid');
+    const savedNote = document.getElementById('savedNote');
+    const noteText = document.getElementById('noteText');
+    const playSong = document.getElementById('playSong');
+
+    photoInput.addEventListener('change', e => {
+      const f = e.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      document.querySelector('.photo').style.backgroundImage = `url(${url})`;
+      document.querySelector('.photo').style.backgroundSize = 'cover';
+      document.querySelector('.photo').innerHTML = '';
+      // also add to gallery
+      const img = document.createElement('img');
+      img.src = url;
+      gallery.prepend(img);
+    });
+
+    function saveNote(){
+      const v = noteText.value.trim();
+      if(!v) { savedNote.textContent = 'Write a short note first.'; return; }
+      savedNote.textContent = 'Saved: "' + v + '" — it will remain here while this tab is open.';
+      // also update main message to show a line
+      document.getElementById('mainMessage').innerHTML = 'Hey love —<br><strong>' + v + '</strong><br> (I made this for you.)';
+    }
+    function clearNote(){ noteText.value=''; savedNote.textContent=''; }
+
+    // simple countdown default to one month from now (edit in code)
+    // You can replace the targetDate variable below with a special date (YYYY-MM-DD)
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 30);
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, targetDate - now);
+      const dd = Math.floor(diff / (1000*60*60*24));
+      diff -= dd*(1000*60*60*24);
+      const hh = Math.floor(diff / (1000*60*60));
+      diff -= hh*(1000*60*60);
+      const mm = Math.floor(diff / (1000*60));
+      diff -= mm*(1000*60);
+      const ss = Math.floor(diff/1000);
+      document.getElementById('dd').textContent = dd;
+      document.getElementById('hh').textContent = String(hh).padStart(2,'0');
+      document.getElementById('mm').textContent = String(mm).padStart(2,'0');
+      document.getElementById('ss').textContent = String(ss).padStart(2,'0');
+    }
+    setInterval(updateCountdown, 1000); updateCountdown();
+
+    // song open: if user pastes youtube link, use it, else search youtube
+    document.getElementById('songInput').addEventListener('input', e=>{
+      const v = e.target.value.trim();
+      if(!v){ playSong.href='#'; playSong.textContent='Play'; return; }
+      if(v.includes('youtube.com') || v.includes('youtu.be')){
+        playSong.href = v; playSong.textContent = 'Play on YouTube';
+      } else {
+        // fallback to a YouTube search link
+        playSong.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(v);
+        playSong.textContent = 'Search on YouTube';
+      }
+    });
+
+    // little hearts animation
+    function spawnHeart(){
+      const wrap = document.getElementById('hearts');
+      const el = document.createElement('div');
+      el.className='heart';
+      el.style.width = (20 + Math.random()*40)+'px';
+      el.style.height = el.style.width;
+      el.style.opacity = 0.8 + Math.random()*0.2;
+      wrap.appendChild(el);
+      const dx = (Math.random()*80)-40;
+      el.animate([
+        {transform:'translateY(0) translateX(0) scale(0.9)',opacity:1},
+        {transform:'translateY(-220px) translateX('+dx+'px) scale(1.1)',opacity:0}
+      ],{duration:1600 + Math.random()*1000,easing:'cubic-bezier(.15,.8,.35,1)'}).onfinish = ()=> el.remove();
+    }
+
+    // spawn a few hearts on load
+    for(let i=0;i<6;i++) setTimeout(spawnHeart, i*250);
+
+    // small helper: instruct how to make live
+    /* To make this live:
+       1) Save this file as index.html
+       2) Push to a GitHub repo and enable GitHub Pages (or drag-and-drop to netlify.app/drop)
+       3) Replace text inside <div id="mainMessage"> with your personal message
+       4) Replace targetDate in the script with a special date (e.g. new Date('2025-12-25'))
+    */
+  </script>
+</body>
+</html>
